@@ -1,0 +1,270 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+header {
+    width: 100%;
+    background: #ffe2ec;
+    padding: 12px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.logo {
+    width: 110px;
+}
+
+.menu {
+    display: flex;
+    gap: 30px;
+}
+
+.menu a {
+    text-decoration: none;
+    color: #ff5c8a;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.menu a:hover {
+    color: #ffffff;
+}
+
+.nav-icons span {
+    margin-left: 20px;
+    font-size: 22px;
+    cursor: pointer;
+}
+.icon {
+    width: 25px;
+}
+
+.cart {
+    width: 30px;
+}
+
+.cart-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.cart-title h2 {
+    font-size: 22px;
+}
+
+.back-btn {
+    text-decoration: none;
+    font-size: 22px;
+    color: black;
+}
+
+.cart-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.shipping-section {
+    width: 55%;
+}
+
+.shipping-section h3 {
+    color: #ff5c8a;
+    margin-bottom: 15px;
+}
+
+.shipping-type {
+    margin-bottom: 20px;
+}
+
+.shipping-type button {
+    border: 1px solid #ff5c8a;
+    background: white;
+    color: #ff5c8a;
+    padding: 8px 18px;
+    border-radius: 8px;
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+.shipping-type .active {
+    background: #ff5c8a;
+    color: white;
+}
+
+.shipping-section label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.shipping-section input,
+.shipping-section textarea {
+    width: 100%;
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+.review-section {
+    width: 100%;
+    max-width: 450px; 
+    border: 1px solid #ffb6c9;
+    border-radius: 20px;
+    padding: 20px;
+    box-sizing: border-box; 
+    overflow-x: hidden;
+}
+
+.review-section h3 {
+    color: #ff5c8a;
+    margin-bottom: 15px;
+}
+
+.product-box {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.product-box img {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 10px;
+    max-width: 100%;
+}
+
+.product-name {
+    font-weight: bold;
+    word-wrap: break-word;
+}
+
+.price {
+    color: #ff5c8a;
+    font-weight: bold;
+}
+
+.discount {
+    display: flex;
+    gap: 10px;
+    margin: 15px 0;
+    flex-wrap: wrap;
+}
+
+.discount input ,.discount button {
+    flex: 1;
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    flex-wrap: wrap;
+    width: 100%;
+    box-sizing: border-box;
+    
+}
+
+.apply {
+    background: #ff5c8a;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.summary p {
+    display: flex;
+    justify-content: space-between;
+    margin: 6px 0;
+}
+
+.summary .total {
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.pay-btn {
+    width: 100%;
+    background: #ff5c8a;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    margin-top: 15px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.cart-page {
+    padding: 20px 80px; 
+}
+
+.cart-img {
+    width: 80px; 
+    height: 80px;   
+    object-fit: cover; 
+    border-radius: 10px;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 10px;
+    border-bottom: 2px solid #ffd6e7
+}
+
+.remove-btn {
+    background-color: #ff5c8a;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.remove-btn:hover {
+    background-color: #e2436f;
+}
+
+@media screen and (max-width: 1200px) {
+    .menu {
+        gap: 15px; 
+    }
+    .menu a {
+        font-size: 14px; 
+    }
+}
+
+@media screen and (max-width: 768px) {
+    header {
+        flex-wrap: wrap; 
+        justify-content: center; 
+        gap: 10px;
+        padding: 10px;
+    }
+    
+    .logo {
+        width: 80px; 
+    }
+
+    .menu {
+        display: none; 
+    }
+
+    .nav-icons span {
+        margin-left: 10px; 
+        font-size: 18px;
+    }
+}

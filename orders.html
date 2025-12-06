@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>Order Details - Seller Center</title>
+    <link rel="stylesheet" href="CSS/seller.css">
+    <script src="js/seller.js"></script>
+    
+</head>
+
+<body>
+    <header>
+        <div class="nav-left">
+            <img src="img/sanrio.png" class="logo">
+        </div>
+
+        <nav class="menu">
+            <a href="#">NEW</a>
+            <a href="#">CHARACTERS</a>
+            <a href="#">BAGS</a>
+            <a href="home.html">HOME</a>
+            <a href="#">PLUSH & TOYS</a>
+            <a href="#">STATIONARY</a>
+            <a href="dashboard.html">SALE</a>
+        </nav>
+
+        <div class="nav-icons">
+            <span>
+				<img src="img/heart.png" class="icon">
+			</span>
+            <span>
+				<a href="profile.html">
+					<img src="img/avatar.png" class="icon">
+				</a>
+			</span>
+            <span>
+				<a href="cart.html">
+					<img src="img/cart.png" class="cart">
+				</a>
+			</span>
+            <span>
+				<a href="home.html">
+					<img src="img/search.png" class="icon">
+				</a>
+			</span>
+        </div>
+    </header>
+    
+<div class="content-wrapper">
+    <div class="sidebar">
+        <h2>SELLER</h2>
+        <a href="dashboard.html" class="menu-item">Add New Product</a>
+        <a href="products.html" class="menu-item">My Products</a>
+        <a href="#" class="menu-item active">Order Details</a> 
+        <a href="setting.html" class="menu-item">Store Setting</a>
+    </div>
+
+
+   <div class="main-content">
+       <h1>Order Management</h1>
+         <div id="orderListSection">
+        <table class="product-table">
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Date</th>
+                    <th>Customer</th>
+                    <th>Total</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="allOrdersTable">
+                </tbody>
+        </table>
+    </div>
+     <div id="orderDetailSection" style="display: none;">
+        
+        <button id="btnBackToOrders" class="btn-back">
+            Back to Orders
+        </button>
+        
+        <div class="order-info-section" style="margin-top: 20px;">
+            <div class="order-meta">
+                <h3 id="orderIdDisplay">Order ID: ...</h3>
+                <span id="orderDateDisplay">Date: ...</span>
+            </div>
+            <div class="customer-details">
+                <h4>Customer Info</h4>
+                <p><strong>Name:</strong> <span id="custName">...</span></p>
+                <p><strong>Email:</strong> <span id="custEmail">...</span></p>
+                <p><strong>Address:</strong> <span id="custAddress">...</span></p>
+            </div>
+        </div>
+        <table class="product-table">
+            <thead>
+                <tr>
+                    <th>Product Info</th>
+                    <th>Unit Price</th>
+                    <th>Quantity</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+            <tbody id="orderItemsList">
+                </tbody>
+        </table>
+
+        <div class="total-section">
+            <p>Discount: <span id="orderDiscount" style="color: red;">-฿0.00</span></p>
+            <p>Grand Total: <span id="orderTotal">฿0.00</span></p>
+        </div>
+    </div>
+</div>
+</body>
+</html>

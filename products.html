@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>My Products - Seller Center</title>
+    <link rel="stylesheet" href="CSS/seller.css">
+    <script src = "js/seller.js"> </script>
+</head>
+<body>
+    <header>
+        <div class="nav-left">
+            <img src="img/sanrio.png" class="logo">
+        </div>
+
+        <nav class="menu">
+            <a href="#">NEW</a>
+            <a href="#">CHARACTERS</a>
+            <a href="#">BAGS</a>
+            <a href="home.html">HOME</a>
+            <a href="#">PLUSH & TOYS</a>
+            <a href="#">STATIONARY</a>
+            <a href="dashboard.html">SALE</a>
+        </nav>
+
+        <div class="nav-icons">
+            <span>
+				<img src="img/heart.png" class="icon">
+			</span>
+            <span>
+				<a href="profile.html">
+					<img src="img/avatar.png" class="icon">
+				</a>
+			</span>
+            <span>
+				<a href="cart.html">
+					<img src="img/cart.png" class="cart">
+				</a>
+			</span>
+            <span>
+				<a href="home.html">
+					<img src="img/search.png" class="icon">
+				</a>
+			</span>
+        </div>
+    </header>
+
+    <div class="content-wrapper">
+    <div class="sidebar">
+        <h2> SELLER</h2>
+        <a href="dashboard.html" class="menu-item">Add New Product</a>
+        <a href="products.html" class="menu-item active">My Products</a>
+        <a href="orders.html" class="menu-item">Order Details</a> 
+        <a href="setting.html" class="menu-item">Store Setting</a>
+    </div>
+
+   <div class="main-content">
+        <h1>My Products</h1>
+        <table class="product-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Image</th>
+                    <th>Name</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="productList">
+                </tbody>
+        </table>
+    </div>
+    </div>
+
+</body>
+</html>

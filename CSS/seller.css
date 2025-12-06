@@ -1,0 +1,304 @@
+:root {
+    --sanrio-pink: #FFC0CB;
+    --sanrio-dark-pink: #FF69B4;
+    --sanrio-bg: #FFF0F5;
+    --text-color: #392616; 
+    --sidebar-width: 250px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif; 
+}
+body {
+    background-color: var(--sanrio-bg);
+    color: var(--text-color);
+    min-height: 100vh;
+    font-size: 14px;
+      display: flex;
+    flex-direction: column;
+}
+
+.content-wrapper {
+    display: flex;
+    flex: 1;
+    width: 100%;
+}
+
+.sidebar {
+    width: var(--sidebar-width);
+    background-color: white;
+    padding: 20px;
+    border-right: 3px solid var(--sanrio-pink);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.05); 
+}
+.sidebar h2 {
+    color: var(--sanrio-dark-pink);
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+.menu-item {
+    text-decoration: none;
+    color: var(--text-color);
+    padding: 12px 15px;
+    border-radius: 10px; 
+    transition: 0.3s;
+    display: block;
+    font-weight: 500; 
+}
+
+.menu-item:hover, .menu-item.active {
+    background-color: var(--sanrio-pink);
+    color: white;
+    box-shadow: 0 4px 6px rgba(255, 105, 180, 0.2);
+}
+.main-content {
+    flex: 1;
+    padding: 40px;
+}
+.header-title {
+    color: var(--sanrio-dark-pink);
+    margin-bottom: 25px;
+    border-bottom: 2px solid var(--sanrio-pink); 
+    padding-bottom: 10px;
+    font-weight: 600;
+}
+/* product Styles */
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: var(--sanrio-dark-pink);
+    font-size: 15px;
+}
+
+input[type="text"], 
+input[type="number"], 
+input[type="email"], 
+textarea,
+input[type="file"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd; 
+    border-radius: 8px;
+    outline: none;
+    background-color: #fff;
+    transition: 0.3s;
+    font-size: 14px;
+}
+
+input:focus, textarea:focus {
+    border-color: var(--sanrio-dark-pink);
+    box-shadow: 0 0 0 3px rgba(255, 105, 180, 0.1); 
+}
+button.btn-submit {
+    background-color: var(--sanrio-dark-pink);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    width: 100%;
+    margin-top: 15px;
+    letter-spacing: 0.5px;
+}
+
+button.btn-submit:hover {
+    background-color: #ff1493;
+    
+}
+.product-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+
+}
+
+.product-table th, .product-table td {
+    padding: 18px;
+    text-align: left;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.product-table th {
+    background-color: var(--sanrio-pink);
+    color: white;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+}
+
+.product-table tr:hover {
+    background-color: #fafafa;
+}
+
+.product-img-preview {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid #eee;
+}
+
+/* Order Details Styles */
+
+
+.order-info-section {
+    background: #fff;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.order-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+}
+
+.order-meta h3 {
+    color: var(--sanrio-dark-pink);
+    margin: 0;
+}
+
+.customer-details h4 {
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.customer-details p { 
+    margin: 8px 0; 
+    color: #555;
+    font-size: 14px;
+}
+.product-table td {
+    vertical-align: middle;
+}
+
+.total-section {
+    text-align: right;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 2px solid #eee;
+}
+
+.total-section p {
+    margin: 10px 0;
+    font-size: 1.1em;
+}
+
+#orderTotal {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: var(--sanrio-dark-pink);
+    margin-left: 10px;
+}
+
+/*Order Management*/
+#allOrdersTable tr:hover {
+    background-color: #fff0f5; 
+}
+.btn-view {
+    color: var(--sanrio-dark-pink);
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--sanrio-dark-pink);
+    padding: 6px 12px;
+    border-radius: 15px;
+    background-color: white;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    font-size: 13px;
+}
+.btn-view-detail:hover {
+    background-color: var(--sanrio-dark-pink);
+    color: white;
+    box-shadow: 0 2px 5px rgba(255, 105, 180, 0.3);
+}
+#btnBackToOrders {
+    background-color: white;
+    color: var(--sanrio-dark-pink);
+    border: 2px solid var(--sanrio-dark-pink);
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 14px;
+    transition: 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+#btnBackToOrders:hover {
+    background-color: var(--sanrio-dark-pink);
+    color: white;
+    transform: translateX(-3px); 
+}
+.order-header-group {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px dashed var(--sanrio-pink);
+}
+/*  Header Styles */
+header {
+    width: 100%;
+    background: #ffe2ec;
+    padding: 12px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.logo {
+    width: 110px;
+}
+
+.menu {
+    display: flex;
+    gap: 30px;
+}
+
+.menu a {
+    text-decoration: none;
+    color: #ff5c8a;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.menu a:hover {
+    color: #ffffff;
+}
+
+.nav-icons span {
+    margin-left: 20px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.icon {
+    width: 25px;
+}
+
+.cart {
+    width: 30px;
+}

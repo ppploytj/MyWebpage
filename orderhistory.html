@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <title>Account Setting : Order History</title>
+    <link rel="stylesheet" href="CSS/orderhistory.css">
+</head>
+<body>
+    <div class="layout">
+    <!-- sidebar -->
+    <div class="wrapper">
+        <nav id="sidebar">
+            <div class="title">Account Setting</div>
+            <li class="user">
+                <div class="username" id="side-username"></div>
+                <img id="side-profile">
+            </li>
+            <ul class="list-items">
+                <li><a href="profile.html">❤︎ Profile</a></li>
+                <li><a href="orderhistory.html" class="active">✎ Order History</a></li>
+                <li><a href="payment.html">☷ Payment Methods</a></li>
+                <li><a href="address.html">➤ My Address</a></li>
+                <li><a href="dashboard.html">𖠩 My Store</a></li>
+                <li><a href="home.html">🏠︎ Home Page</a></li>
+                <li><a href="index.html">➜] Log out</a></li>
+            </ul>
+        </nav>
+    </div>
+    <!-- content -->
+    <div class="content">
+    <!-- หัวข้อใหญ่  Order History -->
+    <h1>Order History</h1>
+        <!--  กล่อง Order History -->
+        <div id="order-history-container"></div>
+    </div>
+    </div>
+
+<script>
+    window.orderData = JSON.parse('{{ORDER_DATA}}');
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", loadOrderHistory);
+
+async function loadOrderHistory() {
+    const res = await fetch("/api/order/myorders");
+    const orders = await res.json();
+    
+    const box = document.getElementById("order-history-container");
+    box.innerHTML = "";
+
+    orders.forEach(order => {
+        box.innerHTML += `
+            <div class="order-box">
+                <p><b>Order #${order.orderID}</b></p>
+                <p>Date: ${order.orderDate}</p>
+                <p>Total: $${order.total}</p>
+                <hr>
+            </div>
+        `;
+    });
+}
+</script>
+<script src="js/main.js"></script>
+
+</body>
+</html>

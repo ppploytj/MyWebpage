@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <title>Account Setting : Payment Method</title>
+    <link rel="stylesheet" href="CSS/payment.css">
+</head>
+<body>
+    <div class="layout">
+
+    <!-- LEFT SIDEBAR -->
+    <div class="wrapper">
+        <nav id="sidebar">
+            <div class="title">Account Setting</div>
+            <li class="user">
+                <div class="username" id="side-username"></div>
+                <img id="side-profile">
+            </li>
+            <ul class="list-items">
+                <li><a href="profile.html">❤︎ Profile</a></li>
+                <li><a href="orderhistory.html">✎ Order History</a></li>
+                <li><a href="payment.html" class="active">☷ Payment Methods</a></li>
+                <li><a href="address.html">➤ My Address</a></li>
+                <li><a href="dashboard.html">𖠩 My Store</a></li>
+                <li><a href="home.html">🏠︎ Home Page</a></li>
+                <li><a href="index.html">➜ Log out</a></li>
+            </ul>
+        </nav>
+    </div>
+    <!-- content -->
+    <div class="content">
+        <!-- หัวข้อใหญ่ Payment Methods -->
+        <h1>Payment Methods</h1>
+        <!-- กล่อง Payment Methods -->
+        <div class="box">
+            <!-- วิธีชำระ -->
+            <h3>
+        <span id="display-method">{{PAYMETHOD}}</span>
+        <div id="action-method" style="display:inline;"></div>
+    </h3>
+
+    <div class="box-info">
+        <div class="left">
+
+            <!-- หมายเลข -->
+            <p class="number">
+                <span id="display-number">{{PAYNUM}}</span>
+                <div id="action-number" style="display:inline;"></div>
+                <span class="default">Default</span>
+            </p>
+
+            <!-- ผู้ถือวิธีชำระ -->
+            <p class="label">Cardholder's Name</p>
+            <p class="value" id="display-holder">{{PAYHOLDER}}</p>
+            <div id="action-holder" style="margin-bottom: 10px;"></div>
+
+            <!-- วันหมดอายุ -->
+            <p class="label">Expiry Date</p>
+            <p class="value" id="display-expire">{{PAYEXPIRE}}</p>
+            <div id="action-expire"></div>
+
+        </div>
+
+        <!-- ปุ่ม Edit -->
+        <div class="right">
+            <button class="edit" id="edit-btn" onclick="togglePaymentEdit()">Edit</button>
+        </div>
+        </div>
+        </div>
+
+    </div>
+    </div>
+
+<script src="/js/main.js"></script>
+
+</body>
+</html>

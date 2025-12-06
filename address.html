@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <title>Account Setting : Address</title>
+    <link rel="stylesheet" href="CSS/address.css">
+</head>
+<body>
+    <div class="layout">
+    <!-- sidebar -->
+    <div class="wrapper">
+        <nav id="sidebar">
+            <div class="title">Account Setting</div>
+            <li class="user">
+                <div class="username" id="side-username"></div>
+                <img id="side-profile">
+            </li>
+           <ul class="list-items">
+                <li><a href="profile.html">❤︎ Profile</a></li>
+                <li><a href="orderhistory.html">✎ Order History</a></li>
+                <li><a href="payment.html">☷ Payment Methods</a></li>
+                <li><a href="address.html" class="active">➤ My Address</a></li>
+                <li><a href="dashboard.html">𖠩 My Store</a></li>
+                <li><a href="home.html">🏠︎ Home Page</a></li>
+                <li><a href="index.html">➜] Log out</a></li>
+            </ul>
+        </nav>
+    </div>
+    <!-- content -->
+    <div class="content">
+        <!-- หัวข้อใหญ่ Address -->
+        <h1>Address</h1>
+        <!-- กล่อง User Address -->
+        <div class="box">
+            <!-- เจ้าของที่อยู่ -->
+            <h3><span id="address-username"></span>'s Address</h3>
+
+    <div class="box-info">
+        <div class="left">
+            <p class="address">
+                <span id="display-address"></span>
+                <span class="default">Default</span>
+            </p>
+        </div>
+        <div class="right" id="action-address">
+            <button class="edit" onclick="enableEdit('address')">Edit</button>
+        </div>
+    </div>
+    </div>
+</div>
+</div>
+
+<script src="js/main.js"></script>
+
+</body>
+</html>

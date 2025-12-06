@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <title>Account Profile</title>
+    <link rel="stylesheet" href="CSS/cart.css">
+</head>
+<body>
+    <div class="container">
+        <!-- menu bar -->
+        <header>
+        <!-- โลโก้ sanrio -->   
+        <div class="nav-left">
+            <img src="img/sanrio.png" class="logo">
+        </div>
+        <!-- ตัวอักษรตรงกลาง -->
+        <nav class="menu">
+            <a href="/new">NEW</a>
+            <a href="/character">CHARACTERS</a>
+            <a href="/bags">BAGS</a>
+            <a href="home.html">HOME</a>
+            <a href="/plush">PLUSH & TOYS</a>
+            <a href="/stationary">STATIONARY</a>
+            <a href="dashboard.html">SALE</a>
+        </nav>
+        <!-- icons ทางขวา -->
+        <div class="nav-icons">
+            <span>
+               <img src="img/heart.png" class="icon">
+            </span>
+            <span>
+                <a href="profile.html">
+                    <img src="img/avatar.png" class="icon">
+                </a>
+            </span>
+            <span>
+                <a href="cart.html">
+                    <img src="img/cart.png" class="cart">
+                </a>
+            </span>
+            <span>
+                <a href="home.html">
+                    <img src="img/search.png" class="icon">
+                </a>
+            </span>
+        </div>
+    </header>
+    <!-- เนื้อหา page -->
+    <main class="cart-page">
+      <!-- หัวข้อใหญ่ Cart -->
+      <div class="cart-title">
+        <a href="home.html" class="back-btn">←</a>
+        <h2>Cart</h2>
+      </div>
+    <!-- กล่องเนื้อหา -->
+      <div class="cart-container">
+        <!-- shipping (ซ้าย) -->
+        <div class="shipping-section">
+            <h3>Shipping Information</h3>
+            <!-- shipping type -->
+            <div class="shipping-type">
+                <button class="active">Delivery</button>
+            </div>
+            <!-- shipping type -->
+            <div class="shipping-inputs">
+              <label>Country</label>
+              <input type="text" id="input-country" placeholder="Please enter your country">
+
+              <label>Address</label>
+              <input type="text" id="input-address" placeholder="Please enter your address">
+    
+              <label>Full Name</label>
+              <input type="text" id="input-name" placeholder="Please enter your name">
+          </div>
+
+        </div>
+        <!-- reviewing (ขวา) -->
+        <div class="review-section">
+            <h3>Review your cart</h3>
+            <!-- shipping type -->
+            <div id="cart-list-container">
+            </div>
+            <!-- ส่วนลด -->
+            <div class="discount">
+                <input type="text" placeholder="Discount Code">
+                <button class="apply" onclick="applyDiscount()">Apply</button>
+            </div>
+            <!-- ยอดเงิน -->
+            <div class="summary">
+                <p>Subtotal <span id="summary-subtotal">$0.00</span></p>
+                <p>Shipping <span id="summary-shipping">$5.00</span></p>
+                <p>Discount <span id="summary-discount">$0.00</span></p>
+                <p class="total">Total <span id="summary-total">$0.00</span></p>
+            </div>
+            <!-- ปุ่มจ่าย -->
+            <button class="pay-btn" onclick="checkout()">PAY NOW</button>
+        </div>
+      </div>
+    </main>
+    </div>
+
+<script>
+    window.cartData = JSON.parse('{{CART_DATA}}');
+</script>
+<script src="js/main.js"></script>
+<script>
+loadCart();
+
+function loadCart() {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const list = document.getElementById("cart-list-container");
+
+    let subtotal = 0;
+    list.innerHTML = "";
+
+    cart.forEach((item, index) => {
+        subtotal += item.productPrice;
+
+        list.innerHTML += `
+            <div class="cart-item">
+                <img src="/img/${item.productImg}" class="cart-img">
+                <p>${item.productName}</p>
+                <p>$ ${item.productPrice}</p>
+                <button class="remove-btn" onclick="removeCartItem(${index})">X</button>
+            </div>
+        `;
+    });
+
+    document.getElementById("summary-subtotal").innerText = "$" + subtotal.toFixed(2);
+    document.getElementById("summary-total").innerText = "$" + (subtotal + 5).toFixed(2);
+}
+
+function removeCartItem(index) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cart.splice(index, 1); // ลบสินค้าออกจาก array ตาม index
+    localStorage.setItem("cart", JSON.stringify(cart));
+    loadCart(); // โหลดใหม่ให้ UI อัพเดต
+}
+
+function applyDiscount() {
+    const input = document.querySelector(".discount input").value.trim();
+    const saved = JSON.parse(localStorage.getItem("discountCode"));
+
+    if (!saved || saved.code !== input) {
+        alert("Invalid or expired discount code!");
+        return;
+    }
+
+    let subtotal = Number(document.getElementById("summary-subtotal").innerText.replace("$",""));
+    let shipping = 5.00;
+    let discount = saved.discount;
+    let total = subtotal + shipping - discount;
+
+    // แสดงผลส่วนลดตรงบรรทัด Discount
+    document.getElementById("summary-discount").innerText = "-$" + discount.toFixed(2);
+
+    // แสดงผล total ใหม่
+    document.getElementById("summary-total").innerText = "$" + total.toFixed(2);
+
+    alert("Discount applied successfully!");
+
+    localStorage.removeItem("discountCode"); // ใช้ครั้งเดียว
+}
+
+</script>
+</body>
+</html>

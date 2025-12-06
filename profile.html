@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <title>Account Setting : Profile</title>
+    <link rel="stylesheet" href="CSS/profile.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- LEFT SIDEBAR -->
+    <div class="wrapper">
+        <nav id="sidebar">
+            <div class="title">Account Setting</div>
+            <li class="user">
+                <div class="username" id="side-username"></div>
+                <img id="side-profile">
+            </li>
+            <ul class="list-items">
+                <li><a class="active">❤︎ Profile</a></li>
+                <li><a href="orderhistory.html">✎ Order History</a></li>
+                <li><a href="payment.html">☷ Payment Methods</a></li>
+                <li><a href="address.html">➤ My Address</a></li>
+                <li><a href="dashboard.html">𖠩 My Store</a></li>
+                <li><a href="home.html">🏠︎ Home Page</a></li>
+                <li><a href="index.html">➜ Log out</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- RIGHT CONTENT -->
+    <div class="content">
+        <h1>Profile</h1>
+
+        <!-- PROFILE PICTURE -->
+        <div class="box">
+            <div class="row">
+                <span>Profile Picture</span>
+                <img id="profile-pic" style="width:80px;height:80px;object-fit:cover;">
+                <input type="file" id="file-upload" hidden>
+                <button onclick="document.getElementById('file-upload').click()">Edit</button>
+            </div>
+        </div>
+
+        <!-- USERNAME -->
+        <div class="box">
+            <div class="row">
+                <span>Username</span>
+                <span class="data-text" id="display-userName"></span>
+                <div id="action-userName"><button onclick="enableEdit('userName')">Edit</button></div>
+            </div>
+        </div>
+
+        <!-- EMAIL -->
+        <div class="box">
+            <div class="row">
+                <span>Email</span>
+                <span class="data-text" id="display-userEmail"></span>
+                <div id="action-userEmail"><button onclick="enableEdit('userEmail')">Edit</button></div>
+            </div>
+        </div>
+
+        <!-- FULLNAME -->
+        <div class="box">
+            <div class="row">
+                <span>Full Name</span>
+                <span class="data-text" id="display-fullName"></span>
+                <div id="action-fullName"><button onclick="enableEdit('fullName')">Edit</button></div>
+            </div>
+        </div>
+
+        <!-- PHONE -->
+        <div class="box">
+            <div class="row">
+                <span>Phone Number</span>
+                <span class="data-text" id="display-userTel"></span>
+                <div id="action-userTel"><button onclick="enableEdit('userTel')">Edit</button></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+async function loadProfile() {
+    const res = await fetch('/api/profile');
+    const u = await res.json();
+
+    document.getElementById("side-username").innerText = u.userName;
+    document.getElementById("side-profile").src = u.profilePic;
+    document.getElementById("profile-pic").src = u.profilePic;
+
+    document.getElementById("display-userName").innerText = u.userName;
+    document.getElementById("display-userEmail").innerText = u.userEmail;
+    document.getElementById("display-fullName").innerText = u.fullName || "";
+    document.getElementById("display-userTel").innerText = u.userTel || "";
+}
+loadProfile();
+</script>
+
+<script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanrio Shop</title>
+    <link rel="stylesheet" href="CSS/style.css">
+    <script src="js/script.js"></script>
+</head>
+<body>
+    <header>
+        <div class="nav-left">
+            <img src="img/sanrio.png" class="logo">
+        </div>
+
+        <nav class="menu">
+            <a href="#">NEW</a>
+            <a href="#">CHARACTERS</a>
+            <a href="#">BAGS</a>
+            <a href="home.html">HOME</a>
+            <a href="#">PLUSH & TOYS</a>
+            <a href="#">STATIONARY</a>
+            <a href="dashboard.html">SALE</a>
+        </nav>
+
+        <div class="nav-icons">
+            <span>
+				<img src="img/heart.png" class="icon">
+			</span>
+            <span>
+				<a href="profile.html">
+					<img src="img/avatar.png" class="icon">
+				</a>
+			</span>
+            <span>
+				<a href="cart.html">
+					<img src="img/cart.png" class="cart">
+				</a>
+			</span>
+            <span>
+				<a href="home.html">
+					<img src="img/search.png" class="icon">
+				</a>
+			</span>
+        </div>
+    </header>
+
+    <section class="sale-banner">
+        <div class="sale-content">
+            <img src="img/banner.jpeg" class="kitty">
+        </div>
+
+        <a href="https://www.sanrio.com/?srsltid=AfmBOoqy8OndaItZ_OPM3307vw2tot0XnJA7dP2LnY6f-d9b5VQnwP1d" target="_blank">
+            <button class="shop-now">SHOP NOW</button></a>
+    </section>
+	
+	<hr>
+    <h2 class="title">WHO’S YOUR FAVORITE?</h2>
+
+    <div class="favorite-container">
+        <a href="https://www.sanrio.com/collections/cinnamoroll" target="_blank">
+            <img src="img/cinnamoroll.jpg" class="fav-item">
+        </a>
+        <a href="https://www.sanrio.com/collections/my-melody" target="_blank">
+            <img src="img/mymelody.jpg" class="fav-item">
+        </a>
+            <a href="https://www.sanrio.com/collections/kuromi" target="_blank">
+            <img src="img/kuromi.jpg" class="fav-item">
+        </a>
+    </div>
+
+    <hr>
+    <h2 class="title">JUST FOR YOU</h2>
+    <div class="just-for-you-container" id="productList"></div>
+
+    <hr>
+    <section class="shop-section">
+        <div class="shop-card shop-bags">
+            <h2>SHOP BAGS</h2>
+        </div>
+
+        <div class="shop-card shop-plush">
+            <h2>SHOP PLUSH</h2>
+        </div>
+
+        <div class="shop-card shop-sale">
+            <h2>SHOP SALE</h2>
+        </div>
+    </section>
+
+    <div id="discount-popup" class="popup">
+    <div class="popup-content">
+        <h2>Congratulations!</h2>
+        <p>You received a discount code:</p>
+        <h1 id="discount-code"></h1>
+        <button onclick="closePopup()">OK</button>
+    </div>
+</div>
+
+    <hr>
+    <section class="feedbackBox">
+    <div class="feedbackContainer">
+        <img src="img/kitty.png" class="kitty-icon">
+
+        <h2>Sent feedback if you have any problem!</h2>
+
+        <div class="feedbackInputbox">
+            <input type="feedback" id="feedbackInput" placeholder="Enter your feedback" required>
+            <button type="button" onclick="saveFeedback()">SUBMIT</button>
+        </div>
+    </div>
+</section>
+</body>
+</html>
